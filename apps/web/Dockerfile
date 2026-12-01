@@ -17,7 +17,7 @@ ARG NEXT_PUBLIC_OPERATOR_NAME=
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN cd apps/web && bun run build
 
-FROM caddy:2.10-alpine
+FROM caddy:2.11-alpine
 COPY apps/web/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /repo/apps/web/out /srv
 EXPOSE 80
